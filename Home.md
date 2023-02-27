@@ -197,10 +197,10 @@ dependencies{
 这就是bundle的写法，官方给了bundle的概念，让依赖版本统一的管理更加的简洁易懂。
 
 >tips:不同类型的别名是可以重复的，他们之间相互独立。
->允许以下方式使用：
->- `version("kotlin","")`,
->- `library("kotlin","")`,
->- `bundle("kotlin",listOf("",""))`
+允许以下方式使用：
+> - `version("kotlin","")`,
+> - `library("kotlin","")`,
+> - `bundle("kotlin",listOf("",""))`
 
 ### 你以为它只能管理库吗？不！还有插件！
 没错，除了库，VERSION_CATALOG还支持声明插件版本，唯一区别是，库由他们的`group`、`artifact`和`version`标识，而Gradle插件仅只有他们的`id`和`version`标识。因此，他们需要额外声明，不能用`library`，对此，官方提供了`plugin`方法，如下：
@@ -263,7 +263,7 @@ coroutines = ["kotlinx-coroutines-core", "kotlinx-coroutines-android"]
 看一下基本上就学会怎么写了，编写了TOML文件就可以通过TOML文件进行多个项目进行共享，别着急写，看完文章再写不迟。
 ### 共享目录
 >版本目录在单个构建（可能是多项目构建）中使用，但也可以在构建之间共享。例如，一个组织可能想要创建来自不同团队的不同项目可能使用的依赖关系目录。
-### 从TOML文件导入目录
+#### 从TOML文件导入目录
 >版本目录构建器 API支持包含来自外部文件的模型。如果需要，这使得重用主构建的目录成为可能`buildSrc`。例如，该`buildSrc/settings.gradle(.kts)`文件可以使用以下方法包含此文件：
 ```kotlin
 dependencyResolutionManagement {
@@ -274,7 +274,7 @@ dependencyResolutionManagement {
     }
 }
 ```
-### 插件
+#### 插件
 虽然本地TOML文件导入方式很方便，但是现在都是自动集成的时代，另外手动去写TOML文件又累又麻烦，程序员都是一个千方百计找偷懒方法的生物，Gradle给我们提供了两个插件`version-catalog`和用于发布的`maven-publish`。
 我们先引入：
 ```kotlin
