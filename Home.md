@@ -1,10 +1,10 @@
 # 如何使用Gradle7.0+的VERSION_CATALOG
 >把重要补充放在前面（2022年6月17日）：该功能测试下来发现，需要把**gradle**文件夹下的`gradle-wrapper.properties`中，gradle版本改为`7.4.2`以上才可以，否则无法解析
-# 前言
+## 前言
 
 由于本人喜欢用新技术，也喜欢研究新技术，前阵子Gradle升级至7.2.1后，在研究更新后改了什么，怀着好奇心，打开了[Gradle官方文档](https://docs.gradle.org)，随便看看发现了一个依赖统一管理的全新方式-VERSION_CATALOG，喜欢捣鼓的我，开始研究如何使用。
 
-# 查看官网文档
+## 查看官网文档
 
 首先我在官方文档看了一下，然后CSDN等常用的技术文章论坛搜了一下，几乎是清一色的官方文档直译，偶尔带点小推荐，我当时的表情是：
 ![黑人问号](https://img-blog.csdnimg.cn/5032becb09ad4ce48eaba1633f155e98.jpeg#pic_center)
@@ -14,10 +14,10 @@
 
 基于官方文档，我结合自身项目写了这篇文章，给自己存点干活，好了废话不多说，上干货。
 
-# 干货部分
+## 干货部分
 [官网文档地址](https://docs.gradle.org/current/userguide/platforms.html)先给大佬奉上，基本上父类目下的都有用，可以先看一下官方文档，学习一下。
 有言在先，Catalog目前处于预览版本，需要手动开启。另外，我已经把grardle文件从groovy迁移至了kts，可以看[官方文档](https://docs.gradle.org/current/userguide/migrating_from_groovy_to_kotlin_dsl.html)进行迁移，或者搜一下相关文章还是很多的，我在这里就不多说了。
-## 开启功能
+### 开启功能
 1. 在项目根目录找到【settings.gradle.kts】文件，开启VERSION_CATALOG
 
 ```kotlin
@@ -44,7 +44,7 @@ dependencyResolutionManagement {
 ```
 其中，create中的lib为创建的目录名，可以自己定义，
 
-## 简单使用
+### 简单使用
 第一种，有点类似平时依赖的那样
 ```kotlin
 	//入参是别名和完整的依赖和版本号，比如上面的appcompat可以写成：
@@ -122,7 +122,7 @@ dependencies{
 如果您想避免生成子组访问器，我们建议依靠大小写来区分。例如，别名`activityKts`,`coreKtx`和`fastjson2Kotlin`将分别映射到`libs.groovyCore`,`libs.groovyJson`和`libs.groovyXml`访问器。
 
 至此，简单的依赖引入我们就完成了。
-## 具有相同版本号的依赖
+### 具有相同版本号的依赖
 当我们遇到部分依赖具有相同版本号时，我个人认为还得加一个判断是，来源相同，比如我用的coil图片加载框架，那其中会涉及到两个依赖：`io.coil-kt.coil`和`io.coil.kt.coil-gif`，并且他们的版本号一致，则可以采用如下方式：
 ```kotlin
         version("coil", "2.1.0")
@@ -148,7 +148,7 @@ dependencies{
 		}
 	}
 ```
-## 包的概念
+### 包的概念
 使用kotlin语言作为开发语言的都有这样的情况：
 ```kotlin
 val kotlinVer = "1.7.0"
@@ -197,12 +197,12 @@ dependencies{
 这就是bundle的写法，官方给了bundle的概念，让依赖版本统一的管理更加的简洁易懂。
 
 >tips:不同类型的别名是可以重复的，他们之间相互独立。
-允许以下方式使用：
-> - `version("kotlin","")`,
-> - `library("kotlin","")`,
-> - `bundle("kotlin",listOf("",""))`
+>允许以下方式使用：
+>- `version("kotlin","")`,
+>- `library("kotlin","")`,
+>- `bundle("kotlin",listOf("",""))`
 
-## 你以为它只能管理库吗？不！还有插件！
+### 你以为它只能管理库吗？不！还有插件！
 没错，除了库，VERSION_CATALOG还支持声明插件版本，唯一区别是，库由他们的`group`、`artifact`和`version`标识，而Gradle插件仅只有他们的`id`和`version`标识。因此，他们需要额外声明，不能用`library`，对此，官方提供了`plugin`方法，如下：
 ```kotlin
     dependencyResolutionManagement {
@@ -238,7 +238,7 @@ ksp{
 ![在这里插入图片描述](https://img-blog.csdnimg.cn/f16bda6bb770418d8b578705a486e342.png)
 原因未知：解决方案尝试更换Gradle版本，更换JDK，清理缓存，重启电脑。。。。。无效，但是第一次使用的时候并没有出现这个问题，所以有待深入研究，毕竟AS时不时就会抽风找不到文件，不过不重要，依然能用，就是这个爆红让我强迫症犯了，所以一般我不用，所以还是~~删了删了~~ ，了解了就行，毕竟kts还没研究透。
 
-## TOML文件格式
+### TOML文件格式
 Gradle的VERSION_CATALOG提供了一个TOML文件来声明一个目录，TOML文件由4个主要部分组成：
 
  - 该[versions]部分用于声明可以被依赖项引用的版本
@@ -261,7 +261,7 @@ coil = ["coil", "coil-gif"]
 coroutines = ["kotlinx-coroutines-core", "kotlinx-coroutines-android"]
 ```
 看一下基本上就学会怎么写了，编写了TOML文件就可以通过TOML文件进行多个项目进行共享，别着急写，看完文章再写不迟。
-## 共享目录
+### 共享目录
 >版本目录在单个构建（可能是多项目构建）中使用，但也可以在构建之间共享。例如，一个组织可能想要创建来自不同团队的不同项目可能使用的依赖关系目录。
 ### 从TOML文件导入目录
 >版本目录构建器 API支持包含来自外部文件的模型。如果需要，这使得重用主构建的目录成为可能`buildSrc`。例如，该`buildSrc/settings.gradle(.kts)`文件可以使用以下方法包含此文件：
