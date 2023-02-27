@@ -8,9 +8,12 @@
 
 首先我在官方文档看了一下，然后CSDN等常用的技术文章论坛搜了一下，几乎是清一色的官方文档直译，偶尔带点小推荐，我当时的表情是：
 
-![黑人问号](https://img-blog.csdnimg.cn/5032becb09ad4ce48eaba1633f155e98.jpeg#pic_center)
+<img src="https://img-blog.csdnimg.cn/5032becb09ad4ce48eaba1633f155e98.jpeg#pic_center" />
+
 那我为何不这样：
-![在这里插入图片描述](https://img-blog.csdnimg.cn/69a810b66b124d8a84abc058cccf7ea4.png)
+
+<img src="https://img-blog.csdnimg.cn/69a810b66b124d8a84abc058cccf7ea4.png" />
+
 不满足于此的我，着手自己研究，官方文档也是截取了部分代码，有些看起来还是云里雾里的。
 
 基于官方文档，我结合自身项目写了这篇文章，给自己存点干活，好了废话不多说，上干货。
@@ -22,7 +25,7 @@
 1. 在项目根目录找到【settings.gradle.kts】文件，开启VERSION_CATALOG
 
 ```kotlin
-	enableFeaturePreview("VERSION_CATALOGS")
+enableFeaturePreview("VERSION_CATALOGS")
 ```
 
 2. 这个时候我们可以同样在settings.gradle.kts，加入下面这段代码
