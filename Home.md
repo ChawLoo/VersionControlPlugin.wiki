@@ -1,4 +1,4 @@
-@[TOC](如何使用Gradle7.0+的VERSION_CATALOG)
+# 如何使用Gradle7.0+的VERSION_CATALOG
 >把重要补充放在前面（2022年6月17日）：该功能测试下来发现，需要把**gradle**文件夹下的`gradle-wrapper.properties`中，gradle版本改为`7.4.2`以上才可以，否则无法解析
 # 前言
 
